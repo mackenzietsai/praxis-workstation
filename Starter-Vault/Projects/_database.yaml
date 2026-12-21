@@ -1,0 +1,77 @@
+id: "20000000-0000-4000-8000-000000000001"
+title: Projects
+icon: "🗂️"
+cover: ""
+description: Track what is shipping, what is next, and what is blocked.
+properties:
+  - id: status
+    name: Status
+    type: select
+    options:
+      - id: Backlog
+        name: Backlog
+        color: slate
+      - id: In Progress
+        name: In Progress
+        color: blue
+      - id: Done
+        name: Done
+        color: green
+  - id: priority
+    name: Priority
+    type: select
+    options:
+      - id: High
+        name: High
+        color: red
+      - id: Medium
+        name: Medium
+        color: amber
+      - id: Low
+        name: Low
+        color: slate
+  - id: due
+    name: Due
+    type: date
+  - id: area
+    name: Area
+    type: multiSelect
+    options:
+      - id: Product
+        name: Product
+        color: purple
+      - id: Engineering
+        name: Engineering
+        color: blue
+      - id: Docs
+        name: Docs
+        color: teal
+      - id: Research
+        name: Research
+        color: pink
+  - id: done
+    name: Done
+    type: checkbox
+  - id: link
+    name: Link
+    type: url
+views:
+  - id: table
+    name: Table
+    type: table
+    sort_by: sort_key
+    sort_dir: asc
+  - id: gallery
+    name: Gallery
+    type: gallery
+  - id: board
+    name: Board
+    type: board
+    group_by: status
+  - id: list
+    name: List
+    type: list
+  - id: calendar
+    name: Calendar
+    type: calendar
+    date_prop: due

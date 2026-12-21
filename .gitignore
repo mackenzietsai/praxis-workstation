@@ -1,0 +1,9 @@
+/target
+/praxis-brain-d/target
+/web/node_modules
+/web/dist
+.praxis-workstation/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
