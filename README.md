@@ -20,13 +20,30 @@ Praxis Workstation edits plain `.md` files with YAML frontmatter directly on dis
 
 ## Quickstart
 
-### Option A — Download a binary
+### One-liner install (runs in the background, survives closing Terminal)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mackenzietsai/praxis-workstation/main/scripts/install.sh | bash
+```
+
+This downloads the binary to `~/.local/bin/praxis-workstation`, removes the macOS browser-download flag (because the open-source binary isn't Apple-notarized), seeds `~/PraxisVault` with `Starter-Vault` if empty, starts a persistent background service (`launchd` on macOS, `nohup` on Linux), and serves **http://127.0.0.1:3240**. Closing Terminal will **not** stop it.
+
+Customize with env vars:
+
+```bash
+PRAXIS_VAULT=~/my-notes PRAXIS_PORT=3240 curl -fsSL https://raw.githubusercontent.com/mackenzietsai/praxis-workstation/main/scripts/install.sh | bash
+```
+
+Stop anytime (macOS): `launchctl bootout gui/$(id -u)/io.praxis.workstation`
+
+### Option A — Download a binary manually
 
 Download the latest `praxis-workstation` release binary for your platform, make it executable, and run it against a vault directory:
 
 ```bash
 chmod +x praxis-workstation
-./praxis-workstation --vault ./Starter-Vault
+xattr -d com.apple.quarantine praxis-workstation 2>/dev/null || true   # macOS only
+nohup ./praxis-workstation --vault ./Starter-Vault >/tmp/praxis-workstation.log 2>&1 </dev/null &
 ```
 
 ### Option B — Build from source
@@ -55,11 +72,13 @@ Requires Rust (stable) and Node.js 20+.
 Praxis Workstation 是一個以 Markdown 為唯一真實來源（SSOT）的本地優先 Notion 風格工作區：單一 Rust 執行檔內嵌 Svelte 5 前端，直接編輯磁碟上的 `.md` 加 YAML frontmatter，SQLite FTS5 只是可隨時重建的暫時索引。
 
 ```bash
-# 方式一：下載 release 執行檔
-chmod +x praxis-workstation
-./praxis-workstation --vault ./Starter-Vault
+# 一行安裝＋背景常駐（關掉 Terminal 也不會停）
+curl -fsSL https://raw.githubusercontent.com/mackenzietsai/praxis-workstation/main/scripts/install.sh | bash
 
-# 方式二：從原始碼建置（需要 Rust stable 與 Node.js 20+）
+# 停止背景服務（macOS）
+launchctl bootout gui/$(id -u)/io.praxis.workstation
+
+# 從原始碼建置（需要 Rust stable 與 Node.js 20+）
 ./build.sh && ./run.sh
 ```
 
